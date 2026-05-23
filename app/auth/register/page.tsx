@@ -2,7 +2,25 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { IoLogoGithub, IoLogoGoogle, IoLogoFacebook } from "react-icons/io5";
 import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { signup } from "../../api/auth/signup";
 export default function Register() {
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const router = useRouter();
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        try {
+            await signup(name, email, password);
+            router.push("/auth/login");
+        } catch (error) {
+            console.error("Signup error", error);
+        }
+    };
     return (
         <main>
             <div className="h-screen bg-linear-to-b  from-20% from-surface to-background flex flex-col justify-center items-center">
@@ -23,12 +41,12 @@ export default function Register() {
                     </div>
 
                     <div>
-                        <form className="flex flex-col gap-3 flex-col">
+                        <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
 
-                            <Input label="Username" type="text" />
-                            <Input label="Email" type="email" />
-                            <Input label="Password" type="password" />
-                            <Input label="Confirm Password" type="password" />
+                            <Input value={name} onChange={(e: any) => setName(e.target.value)} label="Fullname" type="text" />
+                            <Input value={email} onChange={(e: any) => setEmail(e.target.value)} label="Email" type="email" />
+                            <Input value={password} onChange={(e: any) => setPassword(e.target.value)} label="Password" type="password" />
+                            <Input value={confirmPassword} onChange={(e: any) => setConfirmPassword(e.target.value)} label="Confirm Password" type="password" />
                             <div className="flex justify-end">
                                 <text className="cursor-pointer">Forgot Password?</text>
                             </div>
@@ -49,11 +67,12 @@ export default function Register() {
     )
 }
 
-const Input = ({ label, type }: { label: string, type: string }) => {
+const Input = ({ label, type, value, onChange }: { label: string, type: string, value: string, onChange: (e: any) => void }) => {
     return (
         <div className="flex flex-col gap-1">
             <label htmlFor="">{label}</label>
-            <motion.input whileHover={{ scale: 1.02 }} className="bg-gray-700 rounded-md text-black focus:ring-primary  transition duration-900 ease-in-out px-5 py-3 w-[320px] lg:w-[380px] text-text" type={type} />
+            <motion.input value={value} onChange={onChange} whileHover={{ scale: 1.02 }} className="bg-gray-700 rounded-md text-black focus:ring-primary  transition duration-900 ease-in-out px-5 py-3 w-[320px] lg:w-[380px] text-text" type={type} />
         </div>
     )
+
 }

@@ -1,46 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0B1020;
-  --surface: #121826;
-  --foreground: #ededed;
-  --border: #243042;
-  --primary: #00C2FF;
-  --success: #22C55E;
-  --warning: #F59E0B;
-  --error: #EF4444;
-  --text: #E5E7EB;
-
+  --background: #08090A;
+  --surface: #121316;
+  --foreground: #FDF6E3;
+  --border: #24262B;
+  --primary: #FF7E00; /* Helios Solar Orange */
+  --success: #00C853;
+  --warning: #FFD600;
+  --error: #FF3D00;
+  --text: #FDF6E3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--text);
 
-  --color--background: #0B1020;
   --color-surface: var(--surface);
-  /* --color--foreground: var(--);; */
   --color-border: var(--border);
   --color-primary: var(--primary);
-  --color-success: #22C55E;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
-  --color-text: #E5E7EB;
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-text: var(--text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0B1020;
-    --surface: #121826;
-    --foreground: #ededed;
-    --border: #243042;
-    --primary: #00C2FF;
-    --success: #22C55E;
-    --warning: #F59E0B;
-    --error: #EF4444;
-    --text: #E5E7EB;
+    --background: #08090A;
+    --surface: #121316;
+    --foreground: #FDF6E3;
+    --border: #24262B;
+    --primary: #FF7E00;
+    --success: #00C853;
+    --warning: #FFD600;
+    --error: #FF3D00;
+    --text: #FDF6E3;
   }
 }
 
