@@ -10,7 +10,7 @@ interface CreateProjectVariables {
 
 const createProject = async ({ name, description, alertThreshold, alertEmail }: CreateProjectVariables) => {
     const token = localStorage.getItem("accessToken")
-    const response = await axios.post("http://localhost:3000/api/projects", {
+    const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/projects`, {
         name,
         description,
         alertThreshold,

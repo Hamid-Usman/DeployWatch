@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 import axios from "axios"
 
 const getProjects = async () => {
-    const response = await axios.get('http://localhost:3000/api/projects', {
+    const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/projects`, {
         headers: {
             Authorization: `Bearer ${localStorage.getItem('accessToken')}`
         }

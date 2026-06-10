@@ -36,7 +36,7 @@ export default function Register() {
                 w-fit
                 h-fit px-16 py-10 flex flex-col justify-center items-center">
                     <div className="flex flex-col mb-10 flex flex-col gap-3">
-                        <h1 className="text-5xl font-bold text-center">Deploy<span className="text-primary">Watch</span></h1>
+                        <h1 className="text-5xl font-bold text-center text-primary">Helios</h1>
                         <p className="text-muted">Welcome to the future of deployment monitoring</p>
                     </div>
 
@@ -47,16 +47,13 @@ export default function Register() {
                             <Input value={email} onChange={(e: any) => setEmail(e.target.value)} label="Email" type="email" />
                             <Input value={password} onChange={(e: any) => setPassword(e.target.value)} label="Password" type="password" />
                             <Input value={confirmPassword} onChange={(e: any) => setConfirmPassword(e.target.value)} label="Confirm Password" type="password" />
-                            <div className="flex justify-end">
-                                <text className="cursor-pointer">Forgot Password?</text>
-                            </div>
                             <motion.button whileTap={{ scale: 0.9 }} whileHover={{ scale: 1.05 }} transition={{ duration: 0.8 }} className="w-full bg-primary text-text py-5 rounded-2xl mt-5 cursor-pointer" type="submit">Register</motion.button>
                             <div className="flex justify-center">
-                                <text>Already have an account?<Link href="/auth/login"> Login</Link></text>
+                                <p>Already have an account?<Link href="/auth/login"> Login</Link></p>
                             </div>
                             <div className="flex mx-auto gap-4 p-4 px-6 bg-surface rounded-2xl w-fit hover:bg-white/20 cursor-pointer transition duration-700">
                                 <IoLogoGoogle color="white" size={24} />
-                                <text>Continue with Google</text>
+                                <p>Continue with Google</p>
                             </div>
                         </form>
                     </div>

@@ -302,7 +302,7 @@ export default function Home() {
           <StatPill value="99.9%" label="Uptime SLA" delay={0} />
           <StatPill value="<50ms" label="Avg Latency" delay={0.1} />
           <StatPill value="10K+" label="Deployments Tracked" delay={0.2} />
-          <StatPill value="24/7" label="Real-time Alerts" delay={0.3} />
+          {/* <StatPill value="24/7" label="Real-time Alerts" delay={0.3} /> */}
         </div>
       </section>
 

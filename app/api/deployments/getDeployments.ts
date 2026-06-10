@@ -1,15 +1,31 @@
 import axios from "axios";
+import { useQuery } from "@tanstack/react-query";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api';
+export interface Deployment {
+    id: string;
+    version: string;
+    status: string;
+    deployedBy: string;
+    timestamp: string;
+}
 
-async function getDeployments(projectId: string) {
-    const token = localStorage.getItem("access_token")
-    const response = await axios.get(`${API_URL}/deployments/${projectId}`, {
+const getDeployments = async (projectId: string): Promise<Deployment[]> => {
+    const token = localStorage.getItem("accessToken");
+    const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/deployments/${projectId}`, {
         headers: {
             Authorization: `Bearer ${token}`,
         },
     });
-    return response.data;
-}
+    console.log('deployments response', response.data.data);
+    return response.data.data;
+};
 
-export default getDeployments;
+export const useGetDeployments = (projectId: string) => {
+    return useQuery({
+        queryKey: ['deployments', projectId],
+        queryFn: () => getDeployments(projectId),
+        enabled: !!projectId,
+        refetchOnWindowFocus: false,
+        refetchInterval: 30000,
+    });
+};
